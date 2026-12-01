@@ -33,19 +33,19 @@
 | 항목 | 내용 |
 |---|---|
 | OS | Windows 10/11 x64. 확인한 환경은 이 PC(Windows 11 10.0.26300)뿐입니다. |
-| 런타임 | **.NET 8 Desktop Runtime (x64)**. 이 배포본은 런타임을 포함하지 않습니다(프레임워크 종속). |
+| 런타임 | **.NET 10 Desktop Runtime (x64)**. 이 배포본은 런타임을 포함하지 않습니다(프레임워크 종속). |
 | 권한 | 관리자 권한 필요 없음. 설치 위치는 `%LocalAppData%\Programs\NotificationsProKR-Mnyang\`입니다. |
-| 빌드(이 PC에서 직접 만들 때) | .NET SDK 8 이상 |
+| 빌드(이 PC에서 직접 만들 때) | .NET SDK 10 이상 |
 
 런타임 확인(PowerShell):
 
 ```powershell
-dotnet --list-runtimes | Select-String 'Microsoft.WindowsDesktop.App 8\.'
+dotnet --list-runtimes | Select-String 'Microsoft.WindowsDesktop.App 10\.'
 # dotnet 명령이 없으면 폴더로 확인
-Get-ChildItem "$env:ProgramFiles\dotnet\shared\Microsoft.WindowsDesktop.App" -Directory | Where-Object Name -like '8.*'
+Get-ChildItem "$env:ProgramFiles\dotnet\shared\Microsoft.WindowsDesktop.App" -Directory | Where-Object Name -like '10.*'
 ```
 
-`Microsoft.WindowsDesktop.App 8.0.x`가 한 줄 이상 나오면 됩니다(이 PC: 8.0.31). 없으면 <https://dotnet.microsoft.com/download/dotnet/8.0>에서 **Desktop Runtime** x64를 설치합니다.
+`Microsoft.WindowsDesktop.App 10.0.x`가 한 줄 이상 나오면 됩니다(이 PC: 10.0.15, 2026-12-01 확인). 없으면 <https://dotnet.microsoft.com/download/dotnet/10.0>에서 **Desktop Runtime** x64를 설치합니다.
 
 **설치 전에 개발용 포크 인스턴스를 종료하세요.** 포크는 한 세션에 하나만 실행됩니다. `src\NotificationsPro\bin\Debug\…`에서 실행한 개발 빌드가 떠 있으면 설치본을 실행해도 그 개발 빌드의 설정창만 열립니다. 트레이 아이콘 메뉴의 **종료**로 끝내세요. P4 이전 개발 빌드는 `--quit` 명령을 받지 못하므로 트레이 메뉴로 종료해야 합니다.
 

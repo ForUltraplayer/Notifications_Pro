@@ -16,6 +16,9 @@ using NotificationsPro.Services;
 using NotificationsPro.ViewModels;
 using Drawing = System.Drawing;
 using WinForms = System.Windows.Forms;
+// .NET 10 WinForms re-adds legacy ContextMenu/MenuItem types, which clash with the WPF ones via implicit usings.
+using ContextMenu = System.Windows.Controls.ContextMenu;
+using MenuItem = System.Windows.Controls.MenuItem;
 using NotificationsPro.Localization;
 
 namespace NotificationsPro.Views;

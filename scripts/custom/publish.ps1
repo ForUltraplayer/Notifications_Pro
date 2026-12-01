@@ -1,6 +1,6 @@
 ﻿# @file publish.ps1
 # @author: ForUltraplayer
-# @brief Notifications Pro KR-Mnyang 배포 산출물을 만든다. 프레임워크 종속(.NET 8 Desktop Runtime 필요) win-x64
+# @brief Notifications Pro KR-Mnyang 배포 산출물을 만든다. 프레임워크 종속(.NET 10 Desktop Runtime 필요) win-x64
 #        언패키지 publish를 dist\NotificationsProKR-Mnyang\에 만들고 GPL 고지 파일과 settings.example.json을 복사한 뒤
 #        파일 목록·exe 버전·ko-KR 위성 어셈블리·사용자 데이터 미포함을 확인한다. 앱을 실행하지 않는다.
 [CmdletBinding()]

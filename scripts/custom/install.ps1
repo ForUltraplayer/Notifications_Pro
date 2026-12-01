@@ -109,15 +109,17 @@ $forbidden = @($sourceFiles | Where-Object {
     $_.Name -ieq 'settings.json' -or $_.Name -like 'settings.json.*' -or $_.Name -ieq 'run-state.json' -or $_.Extension -ieq '.wav' })
 if ($forbidden.Count -gt 0) { throw "원본에 사용자 데이터로 보이는 파일이 있어 중단합니다: $(($forbidden | ForEach-Object { $_.FullName }) -join ', ')" }
 
-# 2. .NET 8 Desktop Runtime 확인(프레임워크 종속 빌드)
+# 2. .NET Desktop Runtime 확인(프레임워크 종속 빌드). 기본 roll-forward는 같은 주 버전 안에서만 되므로
+#    NotificationsPro.csproj의 TargetFramework(net10.0-…)와 같은 주 버전이 있어야 한다. TFM을 바꾸면 여기도 함께 바꾼다.
+$runtimeMajor = 10
 $runtimeRoots = @(Join-Path $env:ProgramFiles 'dotnet\shared\Microsoft.WindowsDesktop.App')
 if ($env:DOTNET_ROOT) { $runtimeRoots += (Join-Path $env:DOTNET_ROOT 'shared\Microsoft.WindowsDesktop.App') }
-$desktop8 = @($runtimeRoots | Where-Object { Test-Path -LiteralPath $_ } | ForEach-Object {
-    Get-ChildItem -LiteralPath $_ -Directory | Where-Object { $_.Name -like '8.*' } })
-if ($desktop8.Count -eq 0) {
-    throw '.NET 8 Desktop Runtime(x64)을 찾지 못했습니다. https://dotnet.microsoft.com/download/dotnet/8.0 에서 Desktop Runtime을 설치한 뒤 다시 실행하세요. 아무것도 바꾸지 않았습니다.'
+$desktopRuntimes = @($runtimeRoots | Where-Object { Test-Path -LiteralPath $_ } | ForEach-Object {
+    Get-ChildItem -LiteralPath $_ -Directory | Where-Object { $_.Name -like "$runtimeMajor.*" } })
+if ($desktopRuntimes.Count -eq 0) {
+    throw ".NET $runtimeMajor Desktop Runtime(x64)을 찾지 못했습니다. https://dotnet.microsoft.com/download/dotnet/$runtimeMajor.0 에서 Desktop Runtime을 설치한 뒤 다시 실행하세요. 아무것도 바꾸지 않았습니다."
 }
-Write-Output ".NET 8 Desktop Runtime: $(($desktop8 | ForEach-Object { $_.Name }) -join ', ')"
+Write-Output ".NET $runtimeMajor Desktop Runtime: $(($desktopRuntimes | ForEach-Object { $_.Name }) -join ', ')"
 
 # 3. 실행 중인 인스턴스: 설치 경로 또는 원본 경로의 exe만 대상으로 한다.
 $currentSession = (Get-Process -Id $PID).SessionId
