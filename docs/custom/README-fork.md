@@ -36,9 +36,10 @@ dotnet test tests/NotificationsPro.Tests/NotificationsPro.Tests.csproj
 | `publish.ps1` | Release·win-x64·프레임워크 종속 publish → `dist\NotificationsProKR-Mnyang\`. GPL 고지(`LICENSE`, `THIRD_PARTY_NOTICES.md`, `licenses\`, `NOTICE-fork.md`, `CHANGELOG-fork.md`)와 `settings.example.json`을 복사하고 산출물을 검사합니다. |
 | `install.ps1` | `%LocalAppData%\Programs\NotificationsProKR-Mnyang\`에 설치·업데이트, 시작 메뉴 바로가기 1개. 같은 경로 인스턴스에만 `--quit`(최대 10초, 강제 종료 없음). `-SourceDir`, `-WhatIf` 지원. |
 | `uninstall.ps1` | 정상 종료 요청 → 로그온 작업 해제 → 프로그램 폴더·바로가기 삭제. 데이터는 `-RemoveData`일 때만 삭제. `-WhatIf` 지원. |
+| `package-release.ps1` | 지정 커밋을 `git archive`로 내보내 그 소스로 테스트·publish한 뒤 릴리스 자산 3개(`-win-x64.zip`, `-source.zip`, `SHA256SUMS.txt`)를 `dist\release\<배포 식별자>\`에 만듭니다. GitHub 릴리스에 올리지는 않습니다. |
 | `p0/` | P0 기반 검증용 도구(배포와 무관). |
 
-실행 환경: .NET 8 Desktop Runtime(x64). 관리자 권한은 필요 없습니다.
+실행 환경: .NET 10 Desktop Runtime(x64). 관리자 권한은 필요 없습니다.
 
 ## 문서 (`docs/custom/`)
 

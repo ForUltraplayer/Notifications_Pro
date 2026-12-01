@@ -1,5 +1,7 @@
 <!-- @file README.md -->
 
+한국어 | [English](README.en.md)
+
 <div align="center">
   <img src="src/NotificationsPro.Package/Images/Square150x150Logo.png" alt="Notifications Pro 로고" width="120" />
 
@@ -8,7 +10,7 @@
   **Windows 알림을 오버레이로 모아 보고, 앱마다 내가 만든 WAV로 알림음을 바꾸는 트레이 앱**
 
   [![Platform](https://img.shields.io/badge/Platform-Windows_10%20%7C%2011-blue.svg)](#설치)
-  [![Framework](https://img.shields.io/badge/Framework-.NET_8%20%7C%20WPF-purple.svg)](#빌드테스트)
+  [![Framework](https://img.shields.io/badge/Framework-.NET_10%20%7C%20WPF-purple.svg)](#빌드테스트)
   [![Language](https://img.shields.io/badge/UI-한국어%20%7C%20English-0f766e.svg)](#한국어영어-ui)
   [![License](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 </div>
@@ -128,9 +130,19 @@
 ### 필요 환경
 
 - Windows 10 또는 11 (x64)
-- [.NET 8 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/8.0) (빌드할 때는 .NET 8 SDK)
+- [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) (빌드할 때는 .NET 10 SDK)
 
-설치 파일은 따로 배포하지 않습니다. 저장소에서 직접 빌드해 설치합니다. 관리자 권한은 필요 없습니다.
+[Releases](https://github.com/ForUltraplayer/Notifications_Pro_mnyang/releases)에서 받은 ZIP으로 설치하거나, 저장소에서 직접 빌드해 설치합니다. 관리자 권한은 필요 없습니다.
+
+> 현재 게시된 `v1.1.10.37-kr-mnyang.1`은 .NET 8로 빌드한 것이라 .NET 8 Desktop Runtime이 필요합니다. .NET 10 요구 사항은 그 다음 릴리스부터 적용됩니다.
+
+### 릴리스 ZIP으로 설치
+
+1. 릴리스의 `NotificationsProKR-Mnyang-<배포 버전>-win-x64.zip`을 받아 새 폴더에 압축을 풉니다.
+2. `INSTALL.cmd`를 실행합니다. ZIP에 든 `scripts\custom\install.ps1`이 아래 `빌드하고 설치`와 같은 방식으로 설치합니다.
+3. 자세한 안내는 ZIP 안의 `README-INSTALL-ko.md`에 있습니다.
+
+같은 릴리스의 `-source.zip`은 실행 파일과 같은 커밋의 소스(GPL 대응 소스)이고, `SHA256SUMS.txt`는 두 ZIP의 체크섬입니다. 코드 서명은 하지 않았습니다.
 
 ### 빌드하고 설치
 
@@ -240,6 +252,17 @@ dotnet test tests/NotificationsPro.Tests/NotificationsPro.Tests.csproj
 ```
 
 테스트는 실제 `%AppData%` 대신 임시 폴더만 씁니다. 개발 빌드(`bin\Debug`)를 실행해 둔 상태면 출력 파일이 잠기니, 앱을 닫거나 `-p:OutDir=<다른 폴더>\`를 붙여 빌드하세요.
+
+### 릴리스 파일 만들기
+
+```powershell
+pwsh -File scripts\custom\package-release.ps1 -Distribution v1.1.10.37-kr-mnyang.2
+```
+
+- 지정한 커밋(`-Ref`, 기본 `HEAD`)을 `git archive`로 묶어 `-source.zip`을 만들고, 그 소스를 임시 폴더에 풀어 테스트와 `publish.ps1`을 실행한 뒤 `-win-x64.zip`과 `SHA256SUMS.txt`를 `dist\release\<배포 식별자>\`에 만듭니다. 실행 파일과 소스가 같은 커밋에서 나오고, 커밋하지 않은 변경은 들어가지 않습니다.
+- `-win-x64.zip`에는 publish 산출물, 설치·제거 스크립트, `INSTALL.cmd`, `README-INSTALL-ko.md`, `MIGRATION-ko.md`, `BUILD-INFO.json`, 파일별 체크섬이 들어갑니다. `INSTALL.cmd`와 설치 안내의 원본은 `scripts\custom\release\`에 있습니다.
+- 배포 식별자는 `v<csproj Version>-kr-mnyang.<번호>` 형식이어야 합니다. 같은 이름의 태그가 이미 있으면 그 태그가 패키징할 커밋을 가리켜야 하고, 다르면 중단합니다. 테스트를 건너뛰려면 `-SkipTests`를 붙입니다.
+- GitHub 릴리스를 만들거나 파일을 올리지는 않습니다. 끝에 올리는 명령 예시만 출력합니다.
 
 프로젝트 파일·네임스페이스는 원본 이름(`NotificationsPro`)을 유지해서 원본 수정 사항을 골라 반영하기 쉽게 했습니다. 원본 저장소는 `upstream` 리모트입니다.
 

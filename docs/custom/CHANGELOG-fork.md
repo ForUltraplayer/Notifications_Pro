@@ -6,6 +6,19 @@
 
 upstream `CHANGELOG.md`, `docs/PLAN.md`, `docs/STATUS.md`는 수정하지 않는다. 포크 변경은 이 파일과 `docs/custom/` 단계별 보고서에 기록한다.
 
+## .NET 10 전환·릴리스 패키징 (2026-12-01)
+
+### 변경
+
+- 대상 프레임워크를 `net8.0-windows10.0.19041.0`에서 `net10.0-windows10.0.19041.0`으로 올렸다(.NET 8 지원 종료 2026-11-10). 앱·테스트·`tools/` 조사 도구 모두 해당하며, 실행에 .NET 10 Desktop Runtime이 필요하다.
+- .NET 10 WinForms가 예전 `ContextMenu`·`MenuItem` 형식을 다시 넣어 WPF 형식과 이름이 겹치므로, `OverlayWindow.xaml.cs`에 WPF 형식 별칭을 추가했다.
+- `install.ps1`의 런타임 검사를 .NET 10(`$runtimeMajor = 10`)으로 바꿨다.
+
+### 추가
+
+- `scripts/custom/package-release.ps1`: 지정 커밋으로 릴리스 자산 3개(`-win-x64.zip`, `-source.zip`, `SHA256SUMS.txt`)를 만든다. `INSTALL.cmd`·`README-INSTALL-ko.md` 원본은 `scripts/custom/release/`에 둔다.
+- 영어 README(`README.en.md`).
+
 ## 실험실 탭·카카오톡 팝업 감지 (2026-10-10)
 
 ### 추가
