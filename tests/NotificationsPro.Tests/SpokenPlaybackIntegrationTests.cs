@@ -286,6 +286,23 @@ public class SpokenPlaybackIntegrationTests
     }
 
     [Fact]
+    public void AutomaticPause_StopsSpeech()
+    {
+        StaThreadTestHelper.Run(() =>
+        {
+            using var rig = new Rig(s => s.SoundEnabled = false);
+            rig.Add("Slack");
+            Assert.Equal(PlaybackActivity.Speech, rig.Activity);
+
+            rig.Settings.SetAutomaticPause(AutomaticPauseReasons.Presentation, active: true);
+            rig.Drain();
+
+            Assert.Null(rig.Speech.CurrentItemForTesting);
+            Assert.Equal(PlaybackActivity.Idle, rig.Activity);
+        });
+    }
+
+    [Fact]
     public void SpokenCard_IsReadOnlyOnce_AcrossSettingsChanges()
     {
         StaThreadTestHelper.Run(() =>

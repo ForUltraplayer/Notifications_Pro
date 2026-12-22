@@ -102,7 +102,7 @@ public sealed class PlaybackCoordinator : IPlaybackGate, IDisposable
 
             _requested++;
             var settings = _settingsManager.Settings;
-            if (settings.NotificationsPaused)
+            if (_settingsManager.IsNotificationsPaused)
             {
                 _skippedSilent++;
                 _lastEvent = "SkippedSilent";
@@ -413,7 +413,7 @@ public sealed class PlaybackCoordinator : IPlaybackGate, IDisposable
 
             var settings = _settingsManager.Settings;
             var signature = ComputeSettingsSignature(settings);
-            if (!settings.SoundEnabled || settings.NotificationsPaused)
+            if (!settings.SoundEnabled || _settingsManager.IsNotificationsPaused)
             {
                 CancelQueueLocked(includeSpeech: false);
                 if (_active is SoundJob)
