@@ -6,7 +6,7 @@
 
 - 작성일: 2026-10-09 (Asia/Seoul), 측정 시간대 11:27~11:47
 - 구현 담당: Claude Opus 5.5 / 검토: Claude Fable 5.1 / 결정: 사용자(ForUltraplayer)
-- 기준: 설계서 v1.1 (`C:\Users\Administrator\Desktop\ai-tts\docs\notifications-pro-integrated-design.md`) §1, §8, §9, §13 P0
+- 기준: 설계서 v1.1 (`%USERPROFILE%\Desktop\ai-tts\docs\notifications-pro-integrated-design.md`) §1, §8, §9, §13 P0
 - 저장소: `F:\dev\notifications-pro-custom`, 브랜치 `custom/base`, HEAD `47d33985fb7584607792574d8587b4cebc4ebfb9` (v1.1.10.37). commit 없음
 - 환경: Windows 11 Pro 10.0.26300, dotnet SDK 10.0.401, net8 런타임. 계정은 내장 Administrator(SID …-500). **UAC 비활성(EnableLUA=0)**
 - 앱 본체 소스(`src/NotificationsPro/**`) 수정 없음. 레지스트리·Windows 설정 값 직접 변경 없음(임시 스케줄러 작업 등록·삭제만 수행)
@@ -104,7 +104,7 @@ P0Probe.exe probe --seconds 900 --toasts 0 --skip-request --out .p0\t1-run3-pass
 - 지시된 `$env:APPDATA` 교체로는 격리되지 않는다. 앱은 `Environment.GetFolderPath(SpecialFolder.ApplicationData)`를 쓰는데, 이 API는 환경 변수를 무시한다. 실측:
 
 ```json
-{"evt":"appdata","data":{"env_APPDATA":"F:\\dev\\notifications-pro-custom\\.p0\\appdata","GetFolderPath_ApplicationData":"C:\\Users\\Administrator\\AppData\\Roaming"}}
+{"evt":"appdata","data":{"env_APPDATA":"F:\\dev\\notifications-pro-custom\\.p0\\appdata","GetFolderPath_ApplicationData":"%USERPROFILE%\\AppData\\Roaming"}}
 ```
 
 - 그래서 수정하지 않은 원본 빌드는 실행하지 않았다. 대신 `scripts/custom/p0/build-isolated-app.ps1`을 만들었다. 이 스크립트는 `src/NotificationsPro`를 `.p0/isolated-src/`로 복사하고, 복사본의 4곳(`ManagedAssetPathHelper`, `ProfileManager`, `SettingsManager`, `ThemeManager`)만 `NP_P0_APPDATA` 환경 변수를 쓰도록 치환한다. 변수가 없으면 시작 시 예외가 나므로 실제 AppData에 쓸 수 없다(fail-closed). 남은 `SpecialFolder.ApplicationData` 참조가 있으면 빌드를 중단하는 검사도 넣었다. `src/`는 변경하지 않았다. 빌드 결과는 경고 0, 오류 0이다.
@@ -157,7 +157,7 @@ P0Probe.exe probe --seconds 900 --toasts 0 --skip-request --out .p0\t1-run3-pass
 
 | 시나리오 | 결과 |
 |---|---|
-| `Start-ScheduledTask` | 래퍼 PID 1816 → 앱 PID 6080, **둘 다 세션 1**(`query session`: console/Administrator/ID 1/Active), 소유자 `DESKTOP-QRH1UBQ\Administrator`. 실행 중 `LastTaskResult=267009`(0x41301, 실행 중). 트레이 상태 `Listening via Accessibility` |
+| `Start-ScheduledTask` | 래퍼 PID 1816 → 앱 PID 6080, **둘 다 세션 1**(`query session`: console/Administrator/ID 1/Active), 소유자 `<PC>\<사용자>`. 실행 중 `LastTaskResult=267009`(0x41301, 실행 중). 트레이 상태 `Listening via Accessibility` |
 | 권한 수준 | 래퍼 `wrapper_elevated=true`. **이 PC는 UAC가 꺼져 있어(EnableLUA=0) "최고 권한 아님" 설정이 실효가 없다.** 비교로 본 셸도 elevated=True였다 |
 | 앱 강제 종료(`Stop-Process -Force`) | 래퍼 `exit_code=-1` → `LastTaskResult=4294967295`(0xFFFFFFFF), 상태 Ready |
 | 재시작 대기(80초 1회) | **재시작 없음**(LastRunTime 11:37:25 그대로, 새 프로세스 없음) |

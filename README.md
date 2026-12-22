@@ -134,7 +134,7 @@
 
 [Releases](https://github.com/ForUltraplayer/Notifications_Pro_mnyang/releases)에서 받은 ZIP으로 설치하거나, 저장소에서 직접 빌드해 설치합니다. 관리자 권한은 필요 없습니다.
 
-> 현재 게시된 `v1.1.10.37-kr-mnyang.1`은 .NET 8로 빌드한 것이라 .NET 8 Desktop Runtime이 필요합니다. .NET 10 요구 사항은 그 다음 릴리스부터 적용됩니다.
+> **`v1.1.10.37-kr-mnyang.2`부터 .NET 10 Desktop Runtime이 필요합니다.** 이전 릴리스 `v1.1.10.37-kr-mnyang.1`은 .NET 8용이었으므로, 업데이트하기 전에 .NET 10 Desktop Runtime(x64)을 먼저 설치하세요. 없으면 설치 스크립트가 아무것도 바꾸지 않고 중단합니다.
 
 ### 릴리스 ZIP으로 설치
 
@@ -282,6 +282,6 @@ pwsh -File scripts\custom\package-release.ps1 -Distribution v1.1.10.37-kr-mnyang
 ## 라이선스·고지·면책
 
 - **라이선스:** GPL-3.0-or-later. 전문은 [`LICENSE`](LICENSE)에 있습니다. 이 수정본도 같은 조건을 따릅니다.
-- **원저작권:** Copyright (c) 2024-2026 Liam Wytcherley ([lwytch/Notifications-Pro](https://github.com/lwytch/Notifications-Pro)). 수정: ForUltraplayer, 2026년 10월.
+- **원저작권:** Copyright (c) 2024-2026 Liam Wytcherley ([lwytch/Notifications-Pro](https://github.com/lwytch/Notifications-Pro)). 수정: ForUltraplayer, 2026년 10월~12월.
 - **제3자 구성 요소:** [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) (OpenDyslexic 글꼴, SIL OFL 1.1).
 - **면책:** 이 소프트웨어는 어떠한 보증도 없이 "있는 그대로" 제공됩니다. Windows UI 자동화와 알림 시스템에 연결되는 프로그램이며, 사용으로 생기는 손해에 대해 저작자와 기여자는 책임지지 않습니다.

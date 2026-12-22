@@ -210,7 +210,7 @@ error MSB3027: "...\obj\Debug\net8.0-windows10.0.19041.0\apphost.exe"을(를) "b
 
 검증한 분할 패치(HEAD에 A → B 순서로 적용하면 현재 작업 트리와 같음, 줄 끝 제외):
 
-- `C:\Users\Administrator\AppData\Local\Temp\claude\C--Users-Administrator-Desktop-windows\0ce51541-c1a6-4ded-89d7-451db1bce6ff\scratchpad\p3\P3-groupA.patch`
+- `%USERPROFILE%\AppData\Local\Temp\claude\<프로젝트>\0ce51541-c1a6-4ded-89d7-451db1bce6ff\scratchpad\p3\P3-groupA.patch`
 - `...\scratchpad\p3\P3-groupB.patch`
 
 예: `git apply --cached P3-groupA.patch` → 커밋 A → 나머지(`git add -A` 후 B 파일 확인) → 커밋 B. 보고서·변경 이력(`docs/custom/P3-localization.md`, `docs/custom/CHANGELOG-fork.md`)은 패치에 없으므로 원하는 커밋에 넣는다.

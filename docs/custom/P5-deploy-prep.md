@@ -136,28 +136,28 @@ uninstall.ps1 PS5.1 parse errors=0
 ```text
 == Notifications Pro KR-Mnyang 설치/업데이트 ==
 원본 : F:\dev\notifications-pro-custom\dist\NotificationsProKR-Mnyang
-설치 : C:\Users\Administrator\AppData\Local\Programs\NotificationsProKR-Mnyang
+설치 : %USERPROFILE%\AppData\Local\Programs\NotificationsProKR-Mnyang
 .NET 8 Desktop Runtime: 8.0.31
 WARNING: 다른 위치의 포크 인스턴스가 실행 중입니다(PID 7716, 세션 1, 
 F:\dev\notifications-pro-custom\src\NotificationsPro\bin\Debug\net8.0-windows10.0.19041.0\NotificationsProKR-Mnyang.exe
 ). 건드리지 않습니다. 이 인스턴스가 떠 있는 동안 새로 설치한 앱을 실행하면 이 인스턴스의 설정창만 열립니다(단일 인스턴스).
 실행 중인 설치본/원본 인스턴스: 없음
-What if: Performing the operation "설치 폴더 만들기" on target "C:\Users\Administrator\AppData\Local\Programs\NotificationsProKR-Mnyang".
-What if: Performing the operation "복사 (17050 bytes)" on target "C:\Users\Administrator\AppData\Local\Programs\NotificationsProKR-Mnyang\CHANGELOG-fork.md".
-What if: Performing the operation "복사 (36639 bytes)" on target "C:\Users\Administrator\AppData\Local\Programs\NotificationsProKR-Mnyang\LICENSE".
-What if: Performing the operation "복사 (24877600 bytes)" on target "C:\Users\Administrator\AppData\Local\Programs\NotificationsProKR-Mnyang\Microsoft.Windows.SDK.NET.dll".
-What if: Performing the operation "복사 (3346 bytes)" on target "C:\Users\Administrator\AppData\Local\Programs\NotificationsProKR-Mnyang\NOTICE-fork.md".
-What if: Performing the operation "복사 (1330 bytes)" on target "C:\Users\Administrator\AppData\Local\Programs\NotificationsProKR-Mnyang\NotificationsProKR-Mnyang.deps.json".
-What if: Performing the operation "복사 (1155072 bytes)" on target "C:\Users\Administrator\AppData\Local\Programs\NotificationsProKR-Mnyang\NotificationsProKR-Mnyang.dll".
-What if: Performing the operation "복사 (152064 bytes)" on target "C:\Users\Administrator\AppData\Local\Programs\NotificationsProKR-Mnyang\NotificationsProKR-Mnyang.exe".
-What if: Performing the operation "복사 (260252 bytes)" on target "C:\Users\Administrator\AppData\Local\Programs\NotificationsProKR-Mnyang\NotificationsProKR-Mnyang.pdb".
-What if: Performing the operation "복사 (429 bytes)" on target "C:\Users\Administrator\AppData\Local\Programs\NotificationsProKR-Mnyang\NotificationsProKR-Mnyang.runtimeconfig.json".
-What if: Performing the operation "복사 (6899 bytes)" on target "C:\Users\Administrator\AppData\Local\Programs\NotificationsProKR-Mnyang\settings.example.json".
-What if: Performing the operation "복사 (435 bytes)" on target "C:\Users\Administrator\AppData\Local\Programs\NotificationsProKR-Mnyang\THIRD_PARTY_NOTICES.md".
-What if: Performing the operation "복사 (528944 bytes)" on target "C:\Users\Administrator\AppData\Local\Programs\NotificationsProKR-Mnyang\WinRT.Runtime.dll".
-What if: Performing the operation "복사 (192000 bytes)" on target "C:\Users\Administrator\AppData\Local\Programs\NotificationsProKR-Mnyang\ko-KR\NotificationsProKR-Mnyang.resources.dll".
-What if: Performing the operation "복사 (4434 bytes)" on target "C:\Users\Administrator\AppData\Local\Programs\NotificationsProKR-Mnyang\licenses\OpenDyslexic-OFL-1.1.txt".
-What if: Performing the operation "시작 메뉴 바로가기 만들기/갱신 -> C:\Users\Administrator\AppData\Local\Programs\NotificationsProKR-Mnyang\NotificationsProKR-Mnyang.exe" on target "C:\Users\Administrator\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Notifications Pro KR-Mnyang.lnk".
+What if: Performing the operation "설치 폴더 만들기" on target "%USERPROFILE%\AppData\Local\Programs\NotificationsProKR-Mnyang".
+What if: Performing the operation "복사 (17050 bytes)" on target "%USERPROFILE%\AppData\Local\Programs\NotificationsProKR-Mnyang\CHANGELOG-fork.md".
+What if: Performing the operation "복사 (36639 bytes)" on target "%USERPROFILE%\AppData\Local\Programs\NotificationsProKR-Mnyang\LICENSE".
+What if: Performing the operation "복사 (24877600 bytes)" on target "%USERPROFILE%\AppData\Local\Programs\NotificationsProKR-Mnyang\Microsoft.Windows.SDK.NET.dll".
+What if: Performing the operation "복사 (3346 bytes)" on target "%USERPROFILE%\AppData\Local\Programs\NotificationsProKR-Mnyang\NOTICE-fork.md".
+What if: Performing the operation "복사 (1330 bytes)" on target "%USERPROFILE%\AppData\Local\Programs\NotificationsProKR-Mnyang\NotificationsProKR-Mnyang.deps.json".
+What if: Performing the operation "복사 (1155072 bytes)" on target "%USERPROFILE%\AppData\Local\Programs\NotificationsProKR-Mnyang\NotificationsProKR-Mnyang.dll".
+What if: Performing the operation "복사 (152064 bytes)" on target "%USERPROFILE%\AppData\Local\Programs\NotificationsProKR-Mnyang\NotificationsProKR-Mnyang.exe".
+What if: Performing the operation "복사 (260252 bytes)" on target "%USERPROFILE%\AppData\Local\Programs\NotificationsProKR-Mnyang\NotificationsProKR-Mnyang.pdb".
+What if: Performing the operation "복사 (429 bytes)" on target "%USERPROFILE%\AppData\Local\Programs\NotificationsProKR-Mnyang\NotificationsProKR-Mnyang.runtimeconfig.json".
+What if: Performing the operation "복사 (6899 bytes)" on target "%USERPROFILE%\AppData\Local\Programs\NotificationsProKR-Mnyang\settings.example.json".
+What if: Performing the operation "복사 (435 bytes)" on target "%USERPROFILE%\AppData\Local\Programs\NotificationsProKR-Mnyang\THIRD_PARTY_NOTICES.md".
+What if: Performing the operation "복사 (528944 bytes)" on target "%USERPROFILE%\AppData\Local\Programs\NotificationsProKR-Mnyang\WinRT.Runtime.dll".
+What if: Performing the operation "복사 (192000 bytes)" on target "%USERPROFILE%\AppData\Local\Programs\NotificationsProKR-Mnyang\ko-KR\NotificationsProKR-Mnyang.resources.dll".
+What if: Performing the operation "복사 (4434 bytes)" on target "%USERPROFILE%\AppData\Local\Programs\NotificationsProKR-Mnyang\licenses\OpenDyslexic-OFL-1.1.txt".
+What if: Performing the operation "시작 메뉴 바로가기 만들기/갱신 -> %USERPROFILE%\AppData\Local\Programs\NotificationsProKR-Mnyang\NotificationsProKR-Mnyang.exe" on target "%USERPROFILE%\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Notifications Pro KR-Mnyang.lnk".
 로그온 작업(NotificationsProKR-Mnyang-Logon): 미등록(또는 조회 불가). 자동 실행은 앱의 시스템 탭에서 켜세요.
 
 WhatIf: 실제로 바뀐 것은 없습니다.
@@ -169,14 +169,14 @@ PowerShell 7.6.6에서도 같은 내용이다(What if 줄은 한국어 형식 `�
 
 ```text
 == Notifications Pro KR-Mnyang 제거 ==
-프로그램 : C:\Users\Administrator\AppData\Local\Programs\NotificationsProKR-Mnyang
-데이터   : C:\Users\Administrator\AppData\Roaming\NotificationsProKR-Mnyang (보존)
+프로그램 : %USERPROFILE%\AppData\Local\Programs\NotificationsProKR-Mnyang
+데이터   : %USERPROFILE%\AppData\Roaming\NotificationsProKR-Mnyang (보존)
 다른 위치의 포크 인스턴스가 실행 중입니다(PID 7716, F:\dev\notifications-pro-custom\src\NotificationsPro\bin\Debug\net8.0-windows10.0.19041.0\NotificationsProKR-Mnyang.exe). 건드리지 않습니다.
 실행 중인 설치본: 없음
 로그온 작업(NotificationsProKR-Mnyang-Logon): 없음
 프로그램 폴더: 없음
 시작 메뉴 바로가기: 없음
-데이터 보존: C:\Users\Administrator\AppData\Roaming\NotificationsProKR-Mnyang (삭제하려면 -RemoveData)
+데이터 보존: %USERPROFILE%\AppData\Roaming\NotificationsProKR-Mnyang (삭제하려면 -RemoveData)
 
 == 직접 되돌려야 하는 설정 ==
 - Windows 알림 소리: 설정 > 시스템 > 알림 > 앱별로 "알림이 도착하면 소리 재생"을 다시 켜세요(ChatGPT/Codex, Claude, Discord 등 끈 앱마다).
@@ -190,8 +190,8 @@ WhatIf: 실제로 바뀐 것은 없습니다.
 
 ```text
 == Notifications Pro KR-Mnyang 제거 ==
-프로그램 : C:\Users\Administrator\AppData\Local\Programs\NotificationsProKR-Mnyang
-데이터   : C:\Users\Administrator\AppData\Roaming\NotificationsProKR-Mnyang (삭제 대상(-RemoveData))
+프로그램 : %USERPROFILE%\AppData\Local\Programs\NotificationsProKR-Mnyang
+데이터   : %USERPROFILE%\AppData\Roaming\NotificationsProKR-Mnyang (삭제 대상(-RemoveData))
 WARNING: 다른 위치의 포크 인스턴스가 실행 중입니다(PID 7716, 
 F:\dev\notifications-pro-custom\src\NotificationsPro\bin\Debug\net8.0-windows10.0.19041.0\NotificationsProKR-Mnyang.exe
 ). 건드리지 않습니다.
@@ -200,11 +200,11 @@ F:\dev\notifications-pro-custom\src\NotificationsPro\bin\Debug\net8.0-windows10.
 프로그램 폴더: 없음
 시작 메뉴 바로가기: 없음
 
-== 삭제할 데이터 목록: C:\Users\Administrator\AppData\Roaming\NotificationsProKR-Mnyang ==
+== 삭제할 데이터 목록: %USERPROFILE%\AppData\Roaming\NotificationsProKR-Mnyang ==
   [파일] settings.json  (6,748 bytes)
   주의: sounds\의 WAV는 가져올 때 만든 사본입니다. 원래 WAV 파일과 외부 폴더로 추가한 WAV는 지우지 않습니다.
   원본 Notifications Pro 데이터(%AppData%\NotificationsPro, MSIX LocalCache)는 대상이 아닙니다.
-What if: Performing the operation "데이터 폴더 삭제(되돌릴 수 없음)" on target "C:\Users\Administrator\AppData\Roaming\NotificationsProKR-Mnyang".
+What if: Performing the operation "데이터 폴더 삭제(되돌릴 수 없음)" on target "%USERPROFILE%\AppData\Roaming\NotificationsProKR-Mnyang".
 
 == 직접 되돌려야 하는 설정 ==
 - Windows 알림 소리: 설정 > 시스템 > 알림 > 앱별로 "알림이 도착하면 소리 재생"을 다시 켜세요(ChatGPT/Codex, Claude, Discord 등 끈 앱마다).

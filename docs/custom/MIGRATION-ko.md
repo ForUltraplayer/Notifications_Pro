@@ -108,7 +108,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\custom\install.ps1
 
 ### 5.1 WAV 가져오기
 
-기존 PS1 감시기는 `C:\Users\Administrator\Desktop\ai-tts\notification-sounds\mornye-complete.wav`를 재생합니다(`windows-notify.json`의 `wav`). 다른 WAV도 같은 방법으로 넣습니다.
+기존 PS1 감시기는 `%USERPROFILE%\Desktop\ai-tts\notification-sounds\mornye-complete.wav`를 재생합니다(`windows-notify.json`의 `wav`). 다른 WAV도 같은 방법으로 넣습니다.
 
 - **소리 탭 > 소리 보관함 > `파일 가져오기...`**: 선택한 WAV를 앱 관리 폴더(`%AppData%\NotificationsProKR-Mnyang\sounds`)에 **복사**합니다. 원본 파일은 그대로이고, 이름이 겹치면 고유한 이름을 붙입니다.
 - **`폴더 추가...`**: 이 PC의 로컬 폴더를 복사하지 않고 참조합니다. 네트워크 폴더와 링크·정션은 거부합니다. 폴더를 옮기거나 드라이브가 빠지면 그 파일은 재생할 수 없음으로 표시되고, `새로 고침`이나 `참조 해제` 후 다시 추가하면 됩니다.
@@ -173,12 +173,12 @@ ChatGPT 데스크톱 앱과 Codex는 같은 Windows 앱 ID(AUMID `OpenAI.Codex_2
 
 ## 10. 기존 PS1 감시기 중지와 자동 실행 해제
 
-기존 도구(`C:\Users\Administrator\Desktop\ai-tts\`)는 **지우지 마세요.** 포크 검증이 끝날 때까지 되돌리기용으로 둡니다. 아래 명령은 파일을 지우지 않습니다.
+기존 도구(`%USERPROFILE%\Desktop\ai-tts\`)는 **지우지 마세요.** 포크 검증이 끝날 때까지 되돌리기용으로 둡니다. 아래 명령은 파일을 지우지 않습니다.
 
 ### 10.1 상태 확인
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File "C:\Users\Administrator\Desktop\ai-tts\windows-notify.ps1" -Action Status
+powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Desktop\ai-tts\windows-notify.ps1" -Action Status
 ```
 
 실행 중이면 상태 JSON이, 아니면 `Mornye notification player is not running.`이 나옵니다.
@@ -186,7 +186,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "C:\Users\Administrator\Desk
 ### 10.2 감시기 중지
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File "C:\Users\Administrator\Desktop\ai-tts\windows-notify.ps1" -Action Stop
+powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Desktop\ai-tts\windows-notify.ps1" -Action Stop
 ```
 
 - `research\windows-notify-process.json`에 저장된 PID의 명령줄이 `research\watch_windows_notifications.ps1`을 포함할 때만 그 프로세스를 종료하고, PID 파일을 지우고, `research\windows-notify-state.json`의 상태를 `stopped`로 바꿉니다.
@@ -195,7 +195,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "C:\Users\Administrator\Desk
 ### 10.3 로그온 자동 실행 해제
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File "C:\Users\Administrator\Desktop\ai-tts\windows-notify-autostart.ps1" -Action Disable
+powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Desktop\ai-tts\windows-notify-autostart.ps1" -Action Disable
 ```
 
 - 현재 사용자 시작프로그램 폴더의 `Mornye Windows Notifications.lnk`를 지웁니다. 바로가기가 다른 곳을 가리키면 아무것도 바꾸지 않고 오류를 냅니다.
@@ -283,8 +283,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\custom\uninstall.ps1
 3. PS1 감시기 다시 시작과 자동 실행 복구:
 
    ```powershell
-   powershell -NoProfile -ExecutionPolicy Bypass -File "C:\Users\Administrator\Desktop\ai-tts\windows-notify.ps1" -Action Start
-   powershell -NoProfile -ExecutionPolicy Bypass -File "C:\Users\Administrator\Desktop\ai-tts\windows-notify-autostart.ps1" -Action Enable
+   powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Desktop\ai-tts\windows-notify.ps1" -Action Start
+   powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Desktop\ai-tts\windows-notify-autostart.ps1" -Action Enable
    ```
 
    `-Action Start`는 준비되면 `Mornye notification player ready (PID …).`를 출력합니다.

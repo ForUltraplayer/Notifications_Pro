@@ -133,7 +133,7 @@ See [README.upstream.md](README.upstream.md) for details on each feature.
 
 Install from a ZIP downloaded from [Releases](https://github.com/ForUltraplayer/Notifications_Pro_mnyang/releases), or build and install from the repository. No administrator rights are needed.
 
-> The currently published `v1.1.10.37-kr-mnyang.1` was built with .NET 8 and needs the .NET 8 Desktop Runtime. The .NET 10 requirement applies from the next release.
+> **The .NET 10 Desktop Runtime is required from `v1.1.10.37-kr-mnyang.2` on.** The previous release, `v1.1.10.37-kr-mnyang.1`, used .NET 8, so install the .NET 10 Desktop Runtime (x64) before you update. Without it, the install script stops and changes nothing.
 
 ### Install from the release ZIP
 
@@ -281,6 +281,6 @@ The project file and namespaces keep the original name (`NotificationsPro`) so t
 ## License, notices and disclaimer
 
 - **License:** GPL-3.0-or-later. The full text is in [`LICENSE`](LICENSE). This modified version is distributed under the same terms.
-- **Original copyright:** Copyright (c) 2024-2026 Liam Wytcherley ([lwytch/Notifications-Pro](https://github.com/lwytch/Notifications-Pro)). Modified by ForUltraplayer, October 2026.
+- **Original copyright:** Copyright (c) 2024-2026 Liam Wytcherley ([lwytch/Notifications-Pro](https://github.com/lwytch/Notifications-Pro)). Modified by ForUltraplayer, October to December 2026.
 - **Third-party components:** [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) (OpenDyslexic font, SIL OFL 1.1).
 - **Disclaimer:** This software is provided "as is", without warranty of any kind. It hooks into Windows UI Automation and the notification system, and the authors and contributors are not liable for any damage arising from its use.

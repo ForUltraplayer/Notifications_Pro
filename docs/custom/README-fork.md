@@ -46,7 +46,7 @@ dotnet test tests/NotificationsPro.Tests/NotificationsPro.Tests.csproj
 - [`MIGRATION-ko.md`](MIGRATION-ko.md): 설치·전환 가이드와 사용자 검증 체크리스트
 - [`NOTICE-fork.md`](NOTICE-fork.md): GPL 수정 고지
 - `P0-…` ~ `P5-…`: 단계별 구현·검증 보고서
-- 설계서: `C:\Users\Administrator\Desktop\ai-tts\docs\notifications-pro-integrated-design.md`(저장소 밖)
+- 설계서: `%USERPROFILE%\Desktop\ai-tts\docs\notifications-pro-integrated-design.md`(저장소 밖)
 
 ## 라이선스
 
