@@ -1,178 +1,79 @@
-<!-- @file README.md -->
+<p align="center">
+  <img src="src/NotificationsPro.Package/Images/Square150x150Logo.png" alt="Notifications Pro KR-Mnyang" width="96" height="96">
+</p>
 
-한국어 | [English](README.en.md)
+<h1 align="center">Notifications Pro KR-Mnyang</h1>
 
-<div align="center">
-  <img src="src/NotificationsPro.Package/Images/Square150x150Logo.png" alt="Notifications Pro 로고" width="120" />
+<p align="center">
+  <strong>Windows 알림을 오버레이로 모아 보고, 앱마다 내가 만든 WAV로 알림음을 바꾸는 트레이 앱</strong>
+</p>
 
-  # Notifications Pro KR-Mnyang
+<p align="center">
+  <a href="https://github.com/ForUltraplayer/Notifications_Pro/releases/latest"><img src="https://img.shields.io/github/v/release/ForUltraplayer/Notifications_Pro?label=Release&color=22c55e" alt="Latest Release"></a>
+  <img src="https://img.shields.io/badge/Platform-Windows%2010%2F11%20x64-0078D4" alt="Windows 10/11 x64">
+  <img src="https://img.shields.io/badge/Framework-.NET%2010%20%C2%B7%20WPF-512BD4" alt=".NET 10 · WPF">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0--or--later-blue" alt="GPL-3.0-or-later License"></a>
+</p>
 
-  **Windows 알림을 오버레이로 모아 보고, 앱마다 내가 만든 WAV로 알림음을 바꾸는 트레이 앱**
-
-  [![Platform](https://img.shields.io/badge/Platform-Windows_10%20%7C%2011-blue.svg)](#설치)
-  [![Framework](https://img.shields.io/badge/Framework-.NET_10%20%7C%20WPF-purple.svg)](#빌드테스트)
-  [![Language](https://img.shields.io/badge/UI-한국어%20%7C%20English-0f766e.svg)](#한국어영어-ui)
-  [![License](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
-</div>
-
----
-
-[Notifications Pro](https://github.com/lwytch/Notifications-Pro)(Liam Wytcherley, GPL-3.0-or-later) `v1.1.10.37`을 바탕으로 수정한 포크입니다. 원본의 오버레이·필터·테마·낭독 기능은 그대로 유지했습니다. 여기에 **앱별 알림음, 한국어 UI, 로그온 자동 실행, 오버레이 조작 기능**을 더했습니다.
-
-
-> 원본 Notifications Pro의 영문 README는 [README.upstream.md](README.upstream.md)에 그대로 보존했습니다. 이 수정본은 원저작자가 만들거나 보증한 것이 아닙니다.
-
-## 목차
-
-- [이 포크에서 추가·변경한 기능](#이-포크에서-추가변경한-기능)
-- [원본에서 이어받은 기능](#원본에서-이어받은-기능)
-- [설치](#설치)
-- [처음 설정](#처음-설정)
-- [오버레이 조작](#오버레이-조작)
-- [알려진 제한](#알려진-제한)
-- [개인정보와 저장 파일](#개인정보와-저장-파일)
-- [빌드·테스트](#빌드테스트)
-- [문서](#문서)
-- [라이선스·고지·면책](#라이선스고지면책)
+<p align="center">
+  한국어 · <a href="README.en.md">English</a><br>
+  <a href="#특징">특징</a> ·
+  <a href="#설치">설치</a> ·
+  <a href="#빠른-시작">빠른 시작</a> ·
+  <a href="#세부-레퍼런스">세부 레퍼런스</a> ·
+  <a href="#소스에서-빌드">빌드</a> ·
+  <a href="#라이선스">라이선스</a>
+</p>
 
 ---
 
-## 이 포크에서 추가·변경한 기능
+[Notifications Pro](https://github.com/lwytch/Notifications-Pro)(Liam Wytcherley, GPL-3.0-or-later) `v1.1.10.37`을 바탕으로 수정한 포크입니다. 원본의 오버레이 · 필터 · 테마 · 낭독 기능은 그대로 유지하면서 **앱별 WAV 알림음, 한국어/영어 UI, 로그온 자동 실행, 오버레이 조작 기능**을 더했습니다.
 
-### 앱별 WAV 알림음
+> [!NOTE]
+> **원본 안내**: 원본 Notifications Pro의 영문 README는 [README.upstream.md](README.upstream.md)에 그대로 보존되어 있습니다. 이 수정본은 원저작자가 만들거나 보증한 것이 아닙니다.
 
-- **소리 보관함.** WAV 파일을 가져오거나(관리 폴더로 복사) 이 PC의 로컬 폴더를 참조로 등록합니다. 파일마다 실제 재생 엔진으로 검사해서 사용 가능·결손·미지원 상태와 길이를 보여 줍니다. 미리 듣기와 중지가 있습니다.
-- **기본 규칙과 앱별 규칙.** 앱마다 `기본값 상속 / 이 앱 무음 / 이 앱 전용 목록` 중 하나를 고릅니다. 목록은 여러 파일을 넣고 순서를 바꿀 수 있습니다.
-- **재생 방식.** `단일`(첫 번째 파일), `랜덤`(같은 파일 연속 재생 방지 선택), `순차`(목록 순서대로 순환) 중에서 고릅니다.
-- **재생 조정.** 소리는 한 번에 하나만 재생하고, 낭독·미리 듣기와도 겹치지 않습니다. 앱별 최소 간격, 대기열 크기·대기 시간, 초과 시 대기/생략을 설정합니다.
-- **재생 기준.** `화면 수용 기준`(오버레이에 표시된 알림만)과 `정책 통과 기준`(필터를 통과한 알림이면 표시 수 초과여도 재생) 중에서 고릅니다.
-- **트레이 메뉴.** `재생 중지`, `기본 소리 미리 듣기`가 추가됐습니다.
+> [!IMPORTANT]
+> **런타임 변경 안내**: **`v1.1.10.37-kr-mnyang.2`부터 [.NET 10 Desktop Runtime(x64)](https://dotnet.microsoft.com/download/dotnet/10.0)이 필요합니다.** 이전 릴리스 `v1.1.10.37-kr-mnyang.1`은 .NET 8용이었으므로, 업데이트 전에 .NET 10 Desktop Runtime(x64)을 먼저 설치하세요(없으면 설치 스크립트가 아무것도 바꾸지 않고 중단합니다).
 
-### 한국어/영어 UI
+## 특징
 
-- 설정창 전체, 오버레이, 트레이 메뉴, 대화상자, 상태 문구, 접근성 이름을 한국어와 영어로 제공합니다.
-- `시스템` 탭에서 `한국어 / English / OS 기본값`을 고르고, 바로 적용됩니다. 새로 설치하면 Windows 표시 언어를 따릅니다.
-- 앱 이름, 프로필 이름, 파일 이름, 알림 원문은 번역하지 않습니다.
-
-### 오버레이 조작
-
-- **카드를 더블클릭하면 앱 열기**(기본 끔). 알림을 보낸 앱을 열거나 앞으로 가져옵니다. 카드 우클릭 메뉴의 `앱 열기`는 설정과 상관없이 항상 쓸 수 있습니다.
-- **앱을 연 뒤 카드 닫기**(기본 켬).
-- **오버레이 위치 고정**(기본 끔). 끌어도 움직이지 않고 크기도 바뀌지 않습니다. 클릭 통과 모드와 달리 클릭·더블클릭·우클릭·스크롤은 그대로 동작합니다.
-- **위치 기억.** 끌어서 옮긴 위치를 드래그가 끝나는 순간과 Windows 종료 때 저장합니다. 원본에서는 다시 시작하면 위치가 기본 자리로 돌아가는 문제가 있었습니다.
-
-### 상주·자동 실행
-
-- **Windows 로그인 시 자동 실행.** 작업 스케줄러 작업(`NotificationsProKR-Mnyang-Logon`)으로 등록하고, 관리자 권한은 필요 없습니다. `시스템` 탭에서 상태(등록됨·비활성·미등록·정책 차단·확인 실패)를 보여 줍니다. 사용자가 Windows에서 끈 작업은 다른 방법으로 우회하지 않습니다.
-- **트레이로 시작**(기본 켬). 첫 실행에만 설정창을 엽니다.
-- **비정상 종료 안내.** 이전 실행이 정상적으로 끝나지 않았으면 다음 시작 때 알려 줍니다. 자동 재시작은 하지 않습니다.
-- **단일 인스턴스.** 두 번째로 실행하면 실행 중인 앱의 설정창을 엽니다. 명령줄 인자가 있으면 실행 중인 앱에 전달합니다.
-
-### 수신 안정성
-
-- **패키지 없이 실행.** 일반 실행 파일(MSIX 아님)로 동작합니다. Windows가 이벤트 구독을 막는 환경이라 1초 주기 조회로 알림을 받습니다.
-- **재시도.** 처음 조회할 때 내용을 읽지 못한 알림은 최대 3번까지 다시 시도합니다.
-- **권한 철회 감지.** 알림 접근 권한을 끄면 "새 알림 없음"으로 착각하지 않고 상태를 표시합니다.
-- **앱 ID 구분.** Windows 앱 ID(AUMID)로 앱을 구분합니다. 같은 이름에 여러 ID가 보이면 규칙을 어느 쪽에 걸지 고를 수 있습니다.
-
-### 원래 알림음 처리 안내
-
-- `앱` 탭에서 앱 종류(Windows 알림 앱·Discord·카카오톡·미확인)에 맞춰 원래 소리를 끄는 위치를 안내하고, Windows 알림 설정을 바로 여는 버튼을 제공합니다.
-- 직접 끈 뒤 `사용자 확인 완료`로 표시해 둘 수 있습니다. 앱이 검증한 결과가 아니라 사용자가 남긴 기록입니다.
-
-### 설정·데이터
-
-- **원본 설정 가져오기.** `프로필` 탭의 `원본 앱에서 가져오기`로 원본의 설정·테마·프로필·자산을 복사해 옵니다. 원본 파일은 바꾸지 않고, 기존 포크 설정은 먼저 백업합니다.
-- **안전 저장.** 임시 파일에 먼저 쓴 뒤 교체합니다. 손상된 설정 파일은 덮어쓰기 전에 보존하고, 더 새 버전이 쓴 설정은 읽기 전용으로 엽니다.
-- **저장 실패 표시.** 저장에 실패하면 `저장됨` 대신 경고를 표시합니다.
-- **이 PC 전용 값.** 언어, 외부 소리 폴더, 원래 소리 확인 기록, 트레이로 시작은 프로필·내보내기로 다른 PC에 옮겨 가지 않습니다.
-
-### 원본과 함께 설치
-
-실행 파일·데이터 폴더·앱 ID·중복 실행 방지 이름을 원본과 다르게 해서, 원본 Notifications Pro와 같은 PC에 함께 설치할 수 있습니다. 다만 둘 다 켜면 오버레이가 두 개 뜹니다.
-
-### 실험실 (베타)
-
-설정창 `실험실` 탭에는 아직 완성되지 않은 기능을 모았습니다. 모두 기본으로 꺼져 있고, 탭에 경고 배너와 베타 표시가 있습니다.
-
-- **카카오톡 메시지 팝업 감지.** 카카오톡 PC는 Windows 알림을 보내지 않고 자체 팝업을 띄워서 일반 방식으로는 받을 수 없습니다. 이 기능은 카카오톡 팝업 창이 뜨는 순간을 감지해 앱 탭에서 "카카오톡"에 정한 소리를 재생합니다. 카카오톡 팝업이 따로 뜨므로 기본으로는 오버레이 카드를 만들지 않고, `오버레이 카드도 표시`를 켜면 "새 카카오톡 메시지" 카드도 띄웁니다. 카카오톡 파일과 설정은 건드리지 않습니다.
-- **한계.** 메시지 내용과 보낸 사람은 읽을 수 없습니다. 채팅창을 앞에 띄워 두면 카카오톡이 팝업을 띄우지 않아 감지되지 않습니다. 카카오톡 26.8 기준이라 업데이트 후 멈출 수 있고, 업데이트 안내 같은 다른 팝업도 메시지로 감지될 수 있습니다. 카카오톡 자체 알림음은 카카오톡 설정에서 꺼 주세요.
-
-### 원본에서 고친 문제
-
-- 전역 단축키 설정을 바꾸면 오버레이 창이 손상되던 문제
-- 설정 실행 취소 기록이 50개를 넘으면 순서가 거꾸로 되던 문제
-- 표시 시간 값이 잘못 들어가면 알림이 사라지던 문제
-- 설정창 탭 내용이 화면 낭독기·UI 자동화에 보이지 않던 문제
-- 앱별 소리에서 "None"을 골라도 실제로는 기본 소리가 나던 문제(이제 `이 앱 무음`으로 정확히 동작)
-- 실행 파일에 아이콘이 없던 문제(원본 로고 사용)
-
-단계별 상세 이력은 [`docs/custom/CHANGELOG-fork.md`](docs/custom/CHANGELOG-fork.md)에 있습니다.
-
----
-
-## 원본에서 이어받은 기능
-
-- **오버레이.** 항상 위·투명·테두리 없는 창, 여러 모니터, 가장자리 자석, 너비 조절, 전체 화면 배경 모드, OBS 고정 크기 모드와 크로마키.
-- **레이아웃.** 카드 쌓기, 한 줄 배너, 교체 모드, 정렬, 최신 위/아래, 표시 개수 제한(넘친 알림은 개수만 표시).
-- **꾸미기.** 테마 프리셋·사용자 테마, 글꼴·색·투명도, 카드 배경 이미지, 앱별 아이콘·색, 강조 효과, 정보 밀도 프리셋, 난독증 친화 글꼴(OpenDyslexic).
-- **동작.** 표시 시간, 계속 표시, 길이에 따른 자동 시간, 애니메이션, 앱별 묶기, 중복 제거, 조용한 시간, 폭주 방지, 마우스를 올리면 만료 멈춤.
-- **필터.** 앱 음소거, 제목/본문 범위 키워드·정규식 규칙(강조·음소거·낭독), 집중 모드, 발표 모드. 집중·발표 모드의 자동 정지는 앱을 다시 시작하면 풀리고, 직접 누른 일시 정지는 유지됩니다.
-- **접근성.** 내장 낭독(Windows 음성), 앱별 소리 내어 읽기, Voice Access 레이블, 동작 줄이기·고대비·텍스트 크기 반영, 키보드 탐색.
-- **기타.** 프로필·내보내기/가져오기, 주야간 테마 자동 전환, 세션 보관함(기본 끔, 메모리에만 보관), 전역 단축키, 실행 취소/다시 실행, 명령줄 인자.
-
-각 기능의 자세한 설명은 [README.upstream.md](README.upstream.md)를 보세요(영문).
-
----
+- **앱별 WAV 알림음 & 소리 보관함**: WAV 가져오기 · 로컬 폴더 참조, 실제 재생 엔진 사전 검사, `기본값 상속 / 이 앱 무음 / 이 앱 전용 목록` 규칙, `단일 / 랜덤(연속 방지) / 순차` 재생, 낭독 · 미리 듣기와 겹치지 않는 직렬 재생, 앱별 최소 간격 · 대기열, `화면 수용 기준 / 정책 통과 기준` 선택, 트레이 `재생 중지 · 기본 소리 미리 듣기`를 지원합니다.
+- **완전한 한국어 / 영어 UI**: 설정창, 오버레이, 트레이, 대화상자, 상태 문구, 접근성 이름을 한국어와 영어로 제공하며 `시스템` 탭에서 즉시 전환할 수 있습니다(새 설치는 OS 표시 언어 추종; 앱 · 프로필 · 파일 · 알림 원문 미번역).
+- **오버레이 조작 · 위치 기억**: 카드 더블클릭 앱 열기(기본 끔, 우클릭 `앱 열기`는 상시 사용), 앱 연 뒤 카드 닫기(기본 켬), 클릭 · 스크롤을 유지하는 위치 고정(기본 끔), 드래그 종료 · Windows 종료 시 위치 자동 저장을 지원합니다.
+- **수신 안정성 & 로그온 자동 실행**: 언패키지 실행 파일로 1초 주기 WinRT 조회(최대 3회 재시도, 권한 철회 감지, AUMID 구분), 비관리자 작업 스케줄러(`NotificationsProKR-Mnyang-Logon`) 자동 실행, 트레이 시작(기본 켬), 비정상 종료 안내, 단일 인스턴스 CLI 인자 전달을 지원합니다.
+- **안전 저장 · 원본과 병행 설치 · 베타 실험실**: 원자적 저장과 손상 파일 보존, 원본 설정 가져오기, 실행 파일/데이터 폴더/AUMID 분리를 통한 원본 병행 설치, 원래 알림음 수동 음소거 안내, `실험실` 탭의 카카오톡 26.8 메시지 팝업 감지(베타, 기본 끔)를 제공합니다.
+- **원본 결함 수정 6건 & 계승 기능**: 전역 단축키 변경 시 오버레이 손상, 실행 취소 50건 초과 역순, 잘못된 표시 시간 알림 소멸, UIA/스크린 리더 탭 비노출, 앱별 `None` 오작동, 실행 파일 아이콘 누락을 수정했고 원본의 오버레이 · 필터 · 테마 · 낭독 기능을 모두 유지합니다.
 
 ## 설치
 
-### 필요 환경
-
-- Windows 10 또는 11 (x64)
-- [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) (빌드할 때는 .NET 10 SDK)
-
-[Releases](https://github.com/ForUltraplayer/Notifications_Pro_mnyang/releases)에서 받은 ZIP으로 설치하거나, 저장소에서 직접 빌드해 설치합니다. 관리자 권한은 필요 없습니다.
-
-> **`v1.1.10.37-kr-mnyang.2`부터 .NET 10 Desktop Runtime이 필요합니다.** 이전 릴리스 `v1.1.10.37-kr-mnyang.1`은 .NET 8용이었으므로, 업데이트하기 전에 .NET 10 Desktop Runtime(x64)을 먼저 설치하세요. 없으면 설치 스크립트가 아무것도 바꾸지 않고 중단합니다.
+Windows 10 또는 11(x64)과 [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0)이 필요하며 관리자 권한은 필요하지 않습니다.
 
 ### 릴리스 ZIP으로 설치
 
-1. 릴리스의 `NotificationsProKR-Mnyang-<배포 버전>-win-x64.zip`을 받아 새 폴더에 압축을 풉니다.
-2. `INSTALL.cmd`를 실행합니다. ZIP에 든 `scripts\custom\install.ps1`이 아래 `빌드하고 설치`와 같은 방식으로 설치합니다.
-3. 자세한 안내는 ZIP 안의 `README-INSTALL-ko.md`에 있습니다.
+1. [GitHub Releases](https://github.com/ForUltraplayer/Notifications_Pro/releases/latest)에서 `NotificationsProKR-Mnyang-<배포 버전>-win-x64.zip`을 받아 새 폴더에 압축을 풉니다.
+2. `INSTALL.cmd`를 실행합니다(자세한 안내는 ZIP 안의 `README-INSTALL-ko.md` 참고).
 
-같은 릴리스의 `-source.zip`은 실행 파일과 같은 커밋의 소스(GPL 대응 소스)이고, `SHA256SUMS.txt`는 두 ZIP의 체크섬입니다. 코드 서명은 하지 않았습니다.
+같은 릴리스의 `-source.zip`은 실행 파일과 같은 커밋의 GPL 대응 소스이며, `SHA256SUMS.txt`는 두 ZIP의 체크섬입니다. 배포 파일에는 코드 서명이 되어 있지 않습니다.
 
-### 빌드하고 설치
+### 소스에서 설치 · 제거
 
 ```powershell
+# 빌드 및 설치 (%LocalAppData%\Programs\NotificationsProKR-Mnyang\, 시작 메뉴 바로가기 생성; -WhatIf 지원)
 pwsh -File scripts\custom\publish.ps1
 pwsh -File scripts\custom\install.ps1
-```
 
-- `publish.ps1`은 `dist\NotificationsProKR-Mnyang\`에 실행 파일을 만듭니다. 라이선스 고지는 함께 넣고, 사용자 데이터는 넣지 않습니다.
-- `install.ps1`은 `%LocalAppData%\Programs\NotificationsProKR-Mnyang\`에 설치하고 시작 메뉴 바로가기 `Notifications Pro KR-Mnyang`을 만듭니다. 다시 실행하면 업데이트이고, 실행 중인 앱을 정상 종료한 뒤 덮어쓰고 예전 파일을 정리합니다. 설정과 WAV는 그대로 남습니다.
-- 실행은 시작 메뉴에서 합니다. 두 스크립트 모두 `-WhatIf`로 미리 볼 수 있습니다.
-
-### 제거
-
-```powershell
+# 제거 (로그온 작업 해제 및 프로그램 폴더 삭제; 설정 · WAV는 보존, 함께 삭제하려면 -RemoveData 추가)
 pwsh -File scripts\custom\uninstall.ps1
 ```
 
-앱을 정상 종료하고 로그온 작업을 해제한 뒤, 프로그램 폴더와 바로가기를 지웁니다. 설정·WAV는 남기며, `-RemoveData`를 붙이면 확인한 뒤 함께 지웁니다.
+`install.ps1`을 다시 실행하면 실행 중인 앱을 정상 종료한 뒤 덮어쓰고 예전 파일을 정리하며, 설정과 WAV 파일은 그대로 남습니다.
 
----
+## 빠른 시작
 
-## 처음 설정
+### 1. Windows 알림 설정 (중요)
 
-### Windows 알림 설정 (중요)
-
-이 앱은 Windows가 받은 알림을 읽어 오는 방식입니다. 그래서 Windows 쪽 설정이 맞아야 동작합니다.
-
-1. **설정 > 시스템 > 알림**에서 `알림이 소리를 재생하도록 허용`을 **끕니다.** 모든 앱의 Windows 기본 알림음이 꺼지고 내가 정한 WAV만 들립니다.
-2. **설정 > 시스템 > 알림 > 각 앱**에서 다음처럼 둡니다.
+1. **설정 > 시스템 > 알림**에서 `알림이 소리를 재생하도록 허용`을 **끕니다.**
+2. **설정 > 시스템 > 알림 > 각 앱**에서 아래와 같이 설정하고, 전역 `방해 금지`는 꺼 둡니다.
 
 | 항목 | 설정 |
 |---|---|
@@ -181,107 +82,110 @@ pwsh -File scripts\custom\uninstall.ps1
 | 알림 배너 표시 | 끔 권장 (Windows 팝업이 오버레이와 겹치지 않음) |
 | 알림이 도착하면 소리 재생 | 끔 |
 
-전역 `방해 금지`는 켜지 마세요. 알림이 조용히 알림 센터로만 들어가 헷갈릴 수 있습니다.
+### 2. 앱 초기 설정
 
-### 앱 설정
-
-1. **시스템 탭**: 언어를 고르고, `Windows 로그인 시 자동 실행`을 켭니다.
-2. **소리 탭**: `파일 가져오기`로 WAV를 넣고 체크해서 기본 소리 목록에 추가한 뒤 `기본 소리 미리 듣기`로 확인합니다.
-3. **앱 탭**: 특정 앱만 다른 소리나 무음으로 하려면 그 앱에서 `이 앱 전용 목록`이나 `이 앱 무음`을 고릅니다. 앱은 알림이 한 번 와야 목록에 나타납니다.
+1. **시스템 탭**: 언어를 고르고 `Windows 로그인 시 자동 실행`을 켭니다.
+2. **소리 탭**: `파일 가져오기`로 WAV를 넣고 체크해 기본 소리 목록에 추가한 뒤 `기본 소리 미리 듣기`로 확인합니다.
+3. **앱 탭**: 특정 앱만 다른 소리나 무음으로 지정하려면 알림을 한 번 받은 뒤 `이 앱 전용 목록` 또는 `이 앱 무음`을 선택합니다.
 4. **배치 탭**: 필요하면 `카드를 더블클릭하면 앱 열기`, `오버레이 위치 고정`을 켭니다.
-5. **실험실 탭**(선택): 카카오톡을 쓰면 `카카오톡 메시지 팝업 감지`를 켜고, 메시지를 하나 받은 뒤 앱 탭에서 "카카오톡"의 소리를 정합니다.
+5. **실험실 탭(선택)**: 카카오톡 사용 시 `카카오톡 메시지 팝업 감지`를 켜고 메시지를 한 번 받은 뒤 앱 탭에서 "카카오톡" 소리를 설정합니다.
 
-트레이 툴팁에 `WinRT(1초 조회)`가 보이면 정상입니다. `이벤트: Failed COMException`은 Windows 제약 때문에 나오는 정상 표시입니다.
+트레이 툴팁에 `WinRT(1초 조회)`가 보이면 정상이며, `Event: Failed COMException`은 Windows 제약 때문에 나오는 정상 표시입니다. 기존 PowerShell 알림 스크립트에서의 전환 절차는 [`docs/custom/MIGRATION-ko.md`](docs/custom/MIGRATION-ko.md)에 정리되어 있습니다.
 
-기존 PowerShell 알림 스크립트에서 옮겨 오는 절차는 [`docs/custom/MIGRATION-ko.md`](docs/custom/MIGRATION-ko.md)에 있습니다.
+## 세부 레퍼런스
 
----
-
-## 오버레이 조작
+<details>
+<summary><strong>오버레이 조작 · 명령줄 인자</strong></summary>
 
 | 동작 | 결과 |
 |---|---|
 | 카드 클릭 | 카드 닫기 |
-| 카드 더블클릭 | 그 앱 열기 (설정을 켰을 때) |
+| 카드 더블클릭 | 그 앱 열기 (설정 켰을 때) |
 | 카드 우클릭 | 메뉴: 닫기, 앱 열기, 텍스트 복사, 모두 지우기, 앱 음소거, 검색 등 |
-| 아무 곳이나 끌기 | 위치 이동 (위치 고정을 켜면 움직이지 않음) |
-| 왼쪽·오른쪽 가장자리 끌기 | 너비 조절 (`직접 크기 조절 허용`을 켰을 때) |
+| 아무 곳이나 끌기 | 위치 이동 (`오버레이 위치 고정`을 켜면 움직이지 않음) |
+| 왼쪽 · 오른쪽 가장자리 끌기 | 너비 조절 (`직접 크기 조절 허용`을 켰을 때) |
 | 마우스 올리기 | 모든 카드의 만료 타이머 멈춤 |
 
-`클릭 통과 모드`를 켜면 위의 마우스 동작이 모두 막히고 클릭이 아래 창으로 전달됩니다. 위치만 고정하려면 `오버레이 위치 고정`을 쓰세요.
+`클릭 통과 모드`를 켜면 위 마우스 동작이 모두 막히고 클릭이 아래 창으로 전달됩니다. 위치만 고정하려면 `오버레이 위치 고정`을 쓰세요.
 
-**명령줄 인자:** `--pause`, `--resume`, `--theme <이름>`, `--send-test`, `--hide`, `--show`, `--quit`, `--start-minimized`. 앱이 이미 실행 중이면 그 앱에 전달됩니다.
+- **명령줄 인자**: `--pause`, `--resume`, `--theme <이름>`, `--send-test`, `--hide`, `--show`, `--quit`, `--start-minimized` (앱이 이미 실행 중이면 실행 중인 앱으로 전달)
 
----
+</details>
 
-## 알려진 제한
+<details>
+<summary><strong>포크 상세 기능 · 실험실(베타) · 원본 계승 기능</strong></summary>
 
-- **특정 대화로는 이동하지 못합니다.** 더블클릭으로는 앱만 열립니다. Windows가 알림 클릭 정보를 다른 프로그램에 공개하지 않기 때문입니다. 해당 대화로 바로 가려면 `Win+N` 알림 센터에서 그 알림을 클릭하세요.
-- **ChatGPT와 Codex는 같은 앱으로 보입니다.** Windows에서 같은 앱 ID를 쓰기 때문에 규칙·확인 기록·앱 열기를 함께 씁니다.
-- **카카오톡은 기본 방식으로 받지 못합니다.** Windows 알림이 아니라 자체 알림 창을 쓰기 때문입니다. `실험실` 탭의 팝업 감지(베타)를 켜면 메시지가 왔다는 것까지는 알 수 있습니다.
-- **Discord 자체 소리**는 Discord 설정(알림 > 소리)에서 직접 꺼야 합니다.
-- **자동 재시작은 없습니다.** 비정상 종료는 다음 시작 때 알려 줍니다.
-- **시작 전 알림은 소급하지 않습니다.** 조회 간격(1초) 사이에 생겼다 사라진 알림은 놓칠 수 있습니다.
-- **연속 알림의 소리를 생략하는 조건**이 있습니다. 같은 앱의 최소 간격(새로 설치하면 4초)과 중복 제거(2초)가 그 조건이고, 소리 탭·동작 탭에서 바꿀 수 있습니다.
+- **소리 · 재생 제어**: `소리 보관함`은 WAV 파일 복사 또는 로컬 폴더 참조를 지원하며 파일마다 길이와 사용 가능/결손/미지원 상태를 검사합니다. `재생 기준`은 화면 표시 알림만 재생하는 `화면 수용 기준`과 필터 통과 시 표시 수 초과여도 재생하는 `정책 통과 기준` 중 고릅니다.
+- **원래 알림음 수동 음소거 안내**: `앱` 탭에서 앱 종류(Windows 알림 앱 · Discord · 카카오톡 · 미확인)별 음소거 위치를 안내하고 Windows 알림 설정을 여는 버튼을 제공합니다. `사용자 확인 완료`는 앱 검증 결과가 아닌 사용자 기록입니다.
+- **설정 · 데이터 안전**: `프로필` 탭의 `원본 앱에서 가져오기`는 원본을 건드리지 않고 기존 포크 설정을 먼저 백업합니다. 더 새 버전이 쓴 설정은 읽기 전용으로 열고, 저장 실패 시 경고를 표시합니다. 언어 · 외부 소리 폴더 · 원래 소리 확인 기록 · 트레이로 시작은 이 PC 전용이라 프로필 · 내보내기에 포함되지 않습니다.
+- **실험실(베타) — 카카오톡 메시지 팝업 감지**: 카카오톡 PC는 Windows 알림 대신 자체 팝업을 띄웁니다. 팝업 창이 뜨는 순간을 감지해 "카카오톡" 규칙 소리를 재생하며 기본으로 카드를 만들지 않습니다(`오버레이 카드도 표시`를 켜면 "새 카카오톡 메시지" 카드 표시). 카카오톡 파일 · 설정은 건드리지 않으며 자체 알림음은 카카오톡 설정에서 직접 꺼야 합니다. 메시지 내용 · 보낸 사람은 읽을 수 없고, 채팅창을 앞에 띄워 두면 팝업이 안 떠 감지되지 않습니다. 카카오톡 26.8 기준이라 업데이트 후 멈추거나 업데이트 안내 등 다른 팝업이 감지될 수 있습니다.
+- **원본에서 이어받은 기능**: 항상 위 투명 오버레이(멀티 모니터 · 가장자리 자석 · 너비 조절 · 전체 화면 배경 · OBS 고정 크기 및 크로마키), 레이아웃(카드 쌓기 · 한 줄 배너 · 교체 · 정렬 · 표시 개수 제한), 꾸미기(테마 · 글꼴 · 배경 이미지 · 아이콘 · 강조 · 밀도 · OpenDyslexic), 동작(표시 시간 · 묶기 · 중복 제거 · 조용한 시간 · 폭주 방지 · 호버 일시 정지), 필터(음소거 · 키워드/정규식 · 집중/발표 모드), 접근성(Windows 음성 낭독 · Voice Access · 동작 줄이기/고대비/텍스트 크기 · 키보드 탐색), 기타(프로필 · 주야간 테마 전환 · RAM 전용 세션 보관함 · 전역 단축키 · 실행 취소/다시 실행 · 명령줄 인자).
+- 단계별 상세 이력은 [`docs/custom/CHANGELOG-fork.md`](docs/custom/CHANGELOG-fork.md), 원본 기능 설명은 [README.upstream.md](README.upstream.md)에 있습니다.
+
+</details>
+
+<details>
+<summary><strong>알려진 제한</strong></summary>
+
+- **특정 대화로는 이동하지 못합니다.** Windows가 알림 클릭 정보를 외부에 공개하지 않으므로 더블클릭은 앱만 엽니다(해당 대화는 `Win+N` 알림 센터에서 클릭).
+- **ChatGPT와 Codex는 같은 앱으로 보입니다.** Windows에서 동일한 앱 ID(AUMID)를 공유합니다.
+- **카카오톡은 기본 방식으로 받지 못합니다.** `실험실` 탭 팝업 감지(베타)는 메시지 도착 사실만 알려 줍니다.
+- **Discord 자체 알림음**은 Discord 설정(알림 > 소리)에서 직접 꺼야 합니다.
+- **자동 재시작은 없습니다.** 비정상 종료는 다음 시작 때 안내만 합니다.
+- **시작 전 알림은 소급하지 않습니다.** 1초 조회 간격 사이에 생겼다 사라진 알림은 놓칠 수 있습니다.
+- **연속 알림 소리 생략 조건**: 같은 앱의 최소 간격(새 설치 4초)과 중복 제거(2초)는 소리 · 동작 탭에서 바꿀 수 있습니다.
 - **다른 PC에서는 검증하지 않았습니다.**
 
----
+</details>
 
-## 개인정보와 저장 파일
+<details>
+<summary><strong>개인정보 · 저장 파일</strong></summary>
 
-- 알림 제목·본문은 **메모리에만** 두고 파일·로그·네트워크로 보내지 않습니다(원본과 같은 원칙). 네트워크 호출과 원격 분석이 없습니다.
-- 소리 재생 대기열에는 앱 이름·앱 ID·시각만 들어가고 본문은 들어가지 않습니다.
-- 저장 위치는 `%AppData%\NotificationsProKR-Mnyang\`입니다.
+알림 제목과 본문은 **메모리에만** 두고 파일 · 로그 · 네트워크로 보내지 않습니다(네트워크 호출 · 원격 분석 없음). 소리 재생 대기열에는 앱 이름 · 앱 ID · 시각만 들어갑니다.
+
+저장 위치는 `%AppData%\NotificationsProKR-Mnyang\`입니다.
 
 | 경로 | 내용 |
 |---|---|
-| `settings.json` | 설정(앱 이름·규칙 포함, 알림 본문 없음) |
-| `themes\`, `profiles\` | 사용자 테마·프로필 |
-| `sounds\`, `icons\`, `backgrounds\` | 사용자가 넣은 WAV·아이콘·배경 이미지 |
-| `run-state.json` | 비정상 종료 확인용 표식(시작 시각·버전만) |
+| `settings.json` | 설정(앱 이름 · 규칙 포함, 알림 본문 없음) |
+| `themes\`, `profiles\` | 사용자 테마 · 프로필 |
+| `sounds\`, `icons\`, `backgrounds\` | 사용자가 넣은 WAV · 아이콘 · 배경 이미지 |
+| `run-state.json` | 비정상 종료 확인용 표식(시작 시각 · 버전만) |
 
-저장소와 배포물에는 사용자 WAV·설정·알림 원문이 들어가지 않습니다. 캐릭터 음성 등 WAV의 권리는 이 소프트웨어 라이선스와 별개입니다.
+저장소와 배포물에는 사용자 WAV · 설정 · 알림 원문이 포함되지 않으며, 캐릭터 음성 등 WAV의 권리는 이 소프트웨어 라이선스와 별개입니다.
 
----
+</details>
 
-## 빌드·테스트
+<details>
+<summary><strong>추가 문서</strong></summary>
+
+- [`docs/custom/MIGRATION-ko.md`](docs/custom/MIGRATION-ko.md): 설치 · 전환 가이드와 확인 체크리스트
+- [`docs/custom/CHANGELOG-fork.md`](docs/custom/CHANGELOG-fork.md): 포크 변경 이력
+- [`docs/custom/README-fork.md`](docs/custom/README-fork.md): 개발자용 포크 요약(빌드 · 스크립트)
+- [`docs/custom/NOTICE-fork.md`](docs/custom/NOTICE-fork.md): GPL 수정 고지
+- `docs/custom/P0-…` ~ `P5-…`: 단계별 구현 · 검증 보고서
+- [README.upstream.md](README.upstream.md), [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md): 원본 문서(영문)
+
+</details>
+
+## 소스에서 빌드
+
+빌드에는 .NET 10 SDK가 필요합니다. 테스트는 실제 `%AppData%` 대신 임시 폴더만 사용하며, 개발 빌드(`bin\Debug`)가 실행 중이면 출력 파일이 잠기므로 앱을 닫거나 `-p:OutDir=<다른 폴더>\`를 붙이세요.
 
 ```powershell
+# 빌드 및 테스트
 dotnet build src/NotificationsPro/NotificationsPro.csproj
 dotnet test tests/NotificationsPro.Tests/NotificationsPro.Tests.csproj
-```
 
-테스트는 실제 `%AppData%` 대신 임시 폴더만 씁니다. 개발 빌드(`bin\Debug`)를 실행해 둔 상태면 출력 파일이 잠기니, 앱을 닫거나 `-p:OutDir=<다른 폴더>\`를 붙여 빌드하세요.
-
-### 릴리스 파일 만들기
-
-```powershell
+# 릴리스 파일 생성 (dist\release\<배포 식별자>\에 -source.zip, -win-x64.zip, SHA256SUMS.txt 생성)
 pwsh -File scripts\custom\package-release.ps1 -Distribution v1.1.10.37-kr-mnyang.2
 ```
 
-- 지정한 커밋(`-Ref`, 기본 `HEAD`)을 `git archive`로 묶어 `-source.zip`을 만들고, 그 소스를 임시 폴더에 풀어 테스트와 `publish.ps1`을 실행한 뒤 `-win-x64.zip`과 `SHA256SUMS.txt`를 `dist\release\<배포 식별자>\`에 만듭니다. 실행 파일과 소스가 같은 커밋에서 나오고, 커밋하지 않은 변경은 들어가지 않습니다.
-- `-win-x64.zip`에는 publish 산출물, 설치·제거 스크립트, `INSTALL.cmd`, `README-INSTALL-ko.md`, `MIGRATION-ko.md`, `BUILD-INFO.json`, 파일별 체크섬이 들어갑니다. `INSTALL.cmd`와 설치 안내의 원본은 `scripts\custom\release\`에 있습니다.
-- 배포 식별자는 `v<csproj Version>-kr-mnyang.<번호>` 형식이어야 합니다. 같은 이름의 태그가 이미 있으면 그 태그가 패키징할 커밋을 가리켜야 하고, 다르면 중단합니다. 테스트를 건너뛰려면 `-SkipTests`를 붙입니다.
-- GitHub 릴리스를 만들거나 파일을 올리지는 않습니다. 끝에 올리는 명령 예시만 출력합니다.
+`package-release.ps1`은 지정 커밋(`-Ref`, 기본 `HEAD`)을 `git archive`로 묶어 임시 폴더에서 테스트와 `publish.ps1`을 실행합니다(`-SkipTests` 지원). 배포 식별자는 `v<csproj Version>-kr-mnyang.<번호>` 형식이어야 하며, GitHub 릴리스 생성 · 업로드는 하지 않고 명령 예시만 출력합니다. 프로젝트 파일과 네임스페이스는 `upstream` 리모트와의 반영 편의를 위해 `NotificationsPro` 이름을 유지합니다.
 
-프로젝트 파일·네임스페이스는 원본 이름(`NotificationsPro`)을 유지해서 원본 수정 사항을 골라 반영하기 쉽게 했습니다. 원본 저장소는 `upstream` 리모트입니다.
+## 라이선스
 
----
-
-## 문서
-
-- [`docs/custom/MIGRATION-ko.md`](docs/custom/MIGRATION-ko.md): 설치·전환 가이드와 확인 체크리스트
-- [`docs/custom/CHANGELOG-fork.md`](docs/custom/CHANGELOG-fork.md): 포크 변경 이력
-- [`docs/custom/README-fork.md`](docs/custom/README-fork.md): 개발자용 포크 요약(빌드·스크립트)
-- [`docs/custom/NOTICE-fork.md`](docs/custom/NOTICE-fork.md): GPL 수정 고지
-- `docs/custom/P0-…` ~ `P5-…`: 단계별 구현·검증 보고서
-- [README.upstream.md](README.upstream.md), [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md): 원본 문서(영문)
-
----
-
-## 라이선스·고지·면책
-
-- **라이선스:** GPL-3.0-or-later. 전문은 [`LICENSE`](LICENSE)에 있습니다. 이 수정본도 같은 조건을 따릅니다.
-- **원저작권:** Copyright (c) 2024-2026 Liam Wytcherley ([lwytch/Notifications-Pro](https://github.com/lwytch/Notifications-Pro)). 수정: ForUltraplayer, 2026년 10월~12월.
-- **제3자 구성 요소:** [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) (OpenDyslexic 글꼴, SIL OFL 1.1).
-- **면책:** 이 소프트웨어는 어떠한 보증도 없이 "있는 그대로" 제공됩니다. Windows UI 자동화와 알림 시스템에 연결되는 프로그램이며, 사용으로 생기는 손해에 대해 저작자와 기여자는 책임지지 않습니다.
+- **라이선스**: GPL-3.0-or-later ([`LICENSE`](LICENSE)). 이 수정본도 같은 조건으로 배포됩니다.
+- **원저작권**: Copyright (c) 2024-2026 Liam Wytcherley ([lwytch/Notifications-Pro](https://github.com/lwytch/Notifications-Pro)). 수정: ForUltraplayer, 2026년 10월~12월 ([`docs/custom/NOTICE-fork.md`](docs/custom/NOTICE-fork.md)).
+- **제3자 구성 요소**: [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) (OpenDyslexic 글꼴, SIL OFL 1.1).
+- **면책**: 이 소프트웨어는 어떠한 보증도 없이 "있는 그대로" 제공됩니다. Windows UI 자동화와 알림 시스템에 연결되는 프로그램이며, 사용으로 생기는 손해에 대해 저작자와 기여자는 책임지지 않습니다.
