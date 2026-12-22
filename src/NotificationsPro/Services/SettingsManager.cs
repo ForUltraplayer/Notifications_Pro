@@ -50,6 +50,30 @@ public class SettingsManager
 
     public event Action? SettingsChanged;
 
+    // RAM only: focus/presentation pauses must end with the process, so they never reach settings.json.
+    private AutomaticPauseReasons _automaticPauseReasons;
+
+    /// <summary>
+    /// Whether notifications are paused right now: the saved manual pause
+    /// (<see cref="AppSettings.NotificationsPaused"/>) or a running automatic one.
+    /// </summary>
+    public bool IsNotificationsPaused
+        => Settings.NotificationsPaused || _automaticPauseReasons != AutomaticPauseReasons.None;
+
+    /// <summary>
+    /// Starts or ends an automatic pause without saving. Raises <see cref="SettingsChanged"/> like a manual
+    /// pause does, because active sounds and narration stop on that event.
+    /// </summary>
+    public void SetAutomaticPause(AutomaticPauseReasons reasons, bool active)
+    {
+        var updated = active ? _automaticPauseReasons | reasons : _automaticPauseReasons & ~reasons;
+        if (updated == _automaticPauseReasons)
+            return;
+
+        _automaticPauseReasons = updated;
+        SettingsChanged?.Invoke();
+    }
+
     public SettingsManager() : this(ForkIdentity.AppDataRoot) { }
 
     /// <summary>

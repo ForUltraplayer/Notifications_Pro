@@ -104,7 +104,7 @@ public class NotificationAcceptedTests
             switch (policy)
             {
                 case "paused":
-                    s.NotificationsPaused = true; // focus mode and presentation mode use this flag
+                    s.NotificationsPaused = true; // manual pause; automatic ones: AutomaticPauseTests
                     break;
                 case "quiet":
                     s.QuietHoursEnabled = true;

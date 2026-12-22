@@ -116,7 +116,7 @@ The detailed step-by-step history is in [`docs/custom/CHANGELOG-fork.md`](docs/c
 - **Layout.** Stacked cards, single-line banner, replace mode, alignment, newest on top/bottom, visible count limit (overflow shows a count only).
 - **Styling.** Theme presets and custom themes, fonts, colors, opacity, card background images, per-app icons and colors, highlight effects, density presets, dyslexia-friendly font (OpenDyslexic).
 - **Behavior.** Display duration, persistent display, length-based automatic duration, animations, per-app grouping, deduplication, quiet hours, burst protection, pause expiry on hover.
-- **Filters.** App mute, title/body-scoped keyword and regex rules (highlight, mute, narrate), focus mode, presentation mode.
+- **Filters.** App mute, title/body-scoped keyword and regex rules (highlight, mute, narrate), focus mode, presentation mode. Automatic pauses from focus and presentation mode end when the app restarts; a pause you set yourself stays on.
 - **Accessibility.** Built-in narration (Windows voices), per-app read aloud, Voice Access labels, honors reduced motion, high contrast and text size, keyboard navigation.
 - **Other.** Profiles and export/import, automatic day/night theme switching, session archive (off by default, RAM only), global hotkeys, undo/redo, command-line arguments.
 

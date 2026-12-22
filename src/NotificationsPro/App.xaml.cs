@@ -981,8 +981,8 @@ public partial class App : Application
 
     private void StartFocusMode(int minutes)
     {
-        if (_queueManager == null) return;
-        _queueManager.Pause();
+        if (_settingsManager == null) return;
+        _settingsManager.SetAutomaticPause(AutomaticPauseReasons.Focus, active: true);
         _focusEndTime = DateTime.Now.AddMinutes(minutes);
 
         _focusTimer?.Stop();
@@ -996,7 +996,7 @@ public partial class App : Application
     {
         _focusTimer?.Stop();
         _focusTimer = null;
-        _queueManager?.Resume();
+        _settingsManager?.SetAutomaticPause(AutomaticPauseReasons.Focus, active: false);
         UpdateMenuLabels();
     }
 
@@ -1015,30 +1015,22 @@ public partial class App : Application
 
     private void OnPresentationTimerTick(object? sender, EventArgs e)
     {
-        if (_settingsManager == null || _queueManager == null) return;
-        if (!_settingsManager.Settings.PresentationModeEnabled) return;
+        if (_settingsManager == null) return;
 
-        var isFullscreen = FullscreenHelper.IsPresentationAppFullscreen(
-            _settingsManager.Settings.PresentationApps);
+        // Turning the feature off counts as "not presenting", so its pause is released as well.
+        UpdatePresentationPause(
+            _settingsManager.Settings.PresentationModeEnabled
+            && FullscreenHelper.IsPresentationAppFullscreen(_settingsManager.Settings.PresentationApps));
+    }
 
-        if (isFullscreen && !_presentationDndActive)
-        {
-            _presentationDndActive = true;
-            if (!_queueManager.IsPaused)
-            {
-                _queueManager.Pause();
-                UpdateMenuLabels();
-            }
-        }
-        else if (!isFullscreen && _presentationDndActive)
-        {
-            _presentationDndActive = false;
-            if (_queueManager.IsPaused)
-            {
-                _queueManager.Resume();
-                UpdateMenuLabels();
-            }
-        }
+    internal void UpdatePresentationPause(bool isPresenting)
+    {
+        // Act on changes only: a manual resume during a presentation must hold until the next one.
+        if (isPresenting == _presentationDndActive) return;
+
+        _presentationDndActive = isPresenting;
+        _settingsManager?.SetAutomaticPause(AutomaticPauseReasons.Presentation, isPresenting);
+        UpdateMenuLabels();
     }
 
     private void OnTrayMenuOpening(object? sender, System.ComponentModel.CancelEventArgs e)

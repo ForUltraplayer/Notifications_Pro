@@ -318,6 +318,24 @@ public class PlaybackCoordinatorTests
         Assert.Equal(0, h.Diag.QueuedSounds);
     }
 
+    [Fact]
+    public void AutomaticPause_StopsTheActiveSound_AndSkipsNewOnes_UntilItEnds()
+    {
+        var h = new Harness();
+        h.Sound("A");
+        h.Sound("B");
+
+        h.Settings.SetAutomaticPause(AutomaticPauseReasons.Focus, active: true);
+        h.Posts.RunAll();
+
+        Assert.True(h.Engine.Plays[0].Stopped);
+        Assert.Equal(0, h.Diag.QueuedSounds);
+        Assert.Equal(PlaybackRequestOutcome.SkippedPaused, h.Sound("A"));
+
+        h.Settings.SetAutomaticPause(AutomaticPauseReasons.Focus, active: false);
+        Assert.Equal(PlaybackRequestOutcome.Started, h.Sound("A"));
+    }
+
     // ---- failures / cancellation / late callbacks ----
 
     [Fact]

@@ -312,9 +312,8 @@ public sealed class SpokenNotificationService : IDisposable
 
     private bool ShouldUseSpeech()
     {
-        var settings = _settingsManager.Settings;
-        return settings.ReadNotificationsAloudEnabled
-            && !settings.NotificationsPaused;
+        return _settingsManager.Settings.ReadNotificationsAloudEnabled
+            && !_settingsManager.IsNotificationsPaused;
     }
 
     private bool ShouldSpeakItem(NotificationItem item)

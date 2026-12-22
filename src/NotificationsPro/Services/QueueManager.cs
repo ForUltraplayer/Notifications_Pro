@@ -104,7 +104,7 @@ public class QueueManager : BaseViewModel
     /// <param name="appId">WinRT AppUserModelId when known (never notification content); null otherwise.</param>
     public void AddNotification(string appName, string title, string body, string? appId)
     {
-        if (_settingsManager.Settings.NotificationsPaused)
+        if (_settingsManager.IsNotificationsPaused)
             return;
 
         appName = appName?.Trim() ?? string.Empty;
@@ -171,7 +171,7 @@ public class QueueManager : BaseViewModel
     public bool AcceptSoundOnlyNotification(string appName, string? appId)
     {
         var settings = _settingsManager.Settings;
-        if (settings.NotificationsPaused)
+        if (_settingsManager.IsNotificationsPaused)
             return false;
 
         appName = appName?.Trim() ?? string.Empty;
@@ -390,6 +390,7 @@ public class QueueManager : BaseViewModel
         OverflowCount = 0;
     }
 
+    /// <summary>Manual pause: saved, so it stays on after a restart.</summary>
     public void Pause()
     {
         if (_settingsManager.Settings.NotificationsPaused)
@@ -400,8 +401,11 @@ public class QueueManager : BaseViewModel
         _settingsManager.Apply(updated);
     }
 
+    /// <summary>Manual resume: accepts notifications right away, whatever paused them.</summary>
     public void Resume()
     {
+        _settingsManager.SetAutomaticPause(AutomaticPauseReasons.All, active: false);
+
         if (!_settingsManager.Settings.NotificationsPaused)
             return;
 
@@ -410,7 +414,7 @@ public class QueueManager : BaseViewModel
         _settingsManager.Apply(updated);
     }
 
-    public bool IsPaused => _settingsManager.Settings.NotificationsPaused;
+    public bool IsPaused => _settingsManager.IsNotificationsPaused;
 
     public void MuteApp(string appName)
     {
